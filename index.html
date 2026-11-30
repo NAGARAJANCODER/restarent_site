@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jade Wok — Chinese Kitchen & Cocktail Bar by the Sea</title>
+  <meta name="description" content="Chinese kitchen and cocktail bar by the sea. Spin the table, open the menu book, set your own table and book in one screen.">
+  <meta name="theme-color" content="#8a0d2f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Kalam:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b5123f'/%3E%3Cpath d='M32 10c6 10 14 14 14 26a14 14 0 0 1-28 0c0-8 5-12 7-18 2 6 4 8 7 8-2-6-2-10 0-16z' fill='%23ffc21a'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#home" aria-label="Home" data-logo></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#home" data-sec="home" class="on">Home</a>
+      <a href="#cocktails" data-sec="cocktails">Cocktails</a>
+      <a href="#menu" data-sec="menu">Menu</a>
+      <a href="#kitchen" data-sec="kitchen">Kitchen</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn-outline open-3d" type="button">Book in 3D</button>
+      <a class="btn-sun btn-arrow" href="#book">Book a table <i>→</i></a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <span class="nav-progress"></span>
+  </header>
+
+  <main id="main">
+    <!-- ================= 1. HERO: ROTATING TABLE ================= -->
+    <section class="hero" id="home" aria-label="Signature dishes">
+      <div class="hero-copy">
+        <p class="kicker"><span class="dash"></span><span class="cn" data-brand="cn"></span><span class="kicker-t"><span data-brand="name"></span> · <span data-brand="tagline"></span></span></p>
+        <p class="hero-count"><b class="h-idx">01</b><span class="h-tot">/ 08</span><span class="h-line"></span><span class="h-cat"></span></p>
+        <h1 class="hero-name" aria-live="polite"><span class="l1"></span><span class="l2"></span></h1>
+        <p class="hero-desc"></p>
+        <div class="hero-row">
+          <span class="vegmark"></span><span class="hero-price"></span>
+          <button class="btn-white view-dish" type="button">View the dish →</button>
+        </div>
+        <div class="hero-ctrl">
+          <button class="round prev" type="button" aria-label="Previous dish">←</button>
+          <div class="dashes"></div>
+          <button class="round next" type="button" aria-label="Next dish">→</button>
+        </div>
+        <p class="hint"><span class="hint-ring"></span>Drag the table · tap the dish to see what's inside</p>
+      </div>
+      <div class="table-area">
+        <div class="table" id="heroTable">
+          <svg class="table-text" viewBox="0 0 1000 1000" aria-hidden="true">
+            <defs><path id="tcircle" d="M500 500 m-250 0 a250 250 0 1 1 500 0 a250 250 0 1 1 -500 0"/></defs>
+            <circle cx="500" cy="500" r="330" fill="none" stroke="rgba(120,90,50,.25)" stroke-width="1.5"/>
+            <circle cx="500" cy="500" r="200" fill="none" stroke="rgba(120,90,50,.18)" stroke-width="1.5"/>
+            <text><textPath href="#tcircle" class="tt">SEA · FIRE &amp; SMOKE · THE KITCHEN · BY THE SEA · FIRE &amp; SMOKE · THE KITCHEN · </textPath></text>
+          </svg>
+        </div>
+        <p class="open-pill"><i></i><span></span></p>
+      </div>
+    </section>
+
+    <!-- ================= 2. SET YOUR OWN TABLE ================= -->
+    <section class="settable" id="set-table">
+      <div class="st-table-col">
+        <div class="st-table" id="stTable">
+          <div class="st-spots"></div>
+          <p class="st-empty">Tap <b>+</b> on a dish to set the table</p>
+        </div>
+      </div>
+      <div class="st-list-col">
+        <h2 class="st-title rv">Set your own<br>table</h2>
+        <div class="tabs" role="tablist"></div>
+        <ul class="st-list"></ul>
+      </div>
+      <aside class="ticket" aria-label="Your table">
+        <div class="ticket-head">
+          <p class="t-count">— <span>0</span> items</p>
+          <h3>Your table</h3>
+          <button class="t-clear" type="button">Clear table</button>
+        </div>
+        <ul class="t-lines"></ul>
+        <p class="t-empty">Nothing on the table yet.</p>
+        <div class="t-foot">
+          <p class="t-total"><span>Total</span><b>₹0</b></p>
+          <button class="btn-sun btn-arrow t-order" type="button" disabled>Order with my booking <i>→</i></button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= 3. KITCHEN ================= -->
+    <section class="kitchen" id="kitchen">
+      <div class="k-stage">
+        <div class="k-media"><img class="fx-photo" data-photo="kitchenPhoto" alt="" decoding="async"><span class="fx-glow" style="--gx:33%;--gy:42%"></span><canvas class="fx" data-fx="kitchen" aria-hidden="true"></canvas></div>
+        <div class="k-shade"></div>
+        <div class="k-copy">
+          <p class="eyebrow sun"><span class="dash"></span>The kitchen</p>
+          <h2>Clean flavours, fierce fire,<br><em>honest</em> ingredients</h2>
+          <p class="k-text">No clutter, no shortcuts. A seasoned wok, a hot flame, and ingredients that speak for themselves — live on our line every night.</p>
+          <a class="btn-ghost" href="#menu">See the menu →</a>
+          <p class="k-foot"><b>01</b>Full flame · live from the line</p>
+        </div>
+      </div>
+      <div class="combos"></div>
+    </section>
+
+    <!-- ================= 4. DINING STRIPS ================= -->
+    <section class="dining" id="dining">
+      <p class="eyebrow center rv"><span class="dash"></span>Food &amp; drinks<span class="dash"></span></p>
+      <h2 class="big-title rv">Dining at <span data-brand="name"></span></h2>
+      <p class="sub rv">A concise kitchen menu: honest plates built around clean ingredients and careful fire.</p>
+      <div class="strips"></div>
+    </section>
+
+    <!-- ================= 5. COCKTAIL REEL ================= -->
+    <section class="reel" id="cocktails">
+      <div class="reel-pin">
+        <div class="ribbon" aria-hidden="true">
+          <svg class="ribbon-svg"><defs><path id="ribbonPath" d=""/></defs>
+            <use href="#ribbonPath" class="rb-shadow"/><use href="#ribbonPath" class="rb-band"/>
+            <text class="rb-text" dy="0.36em"><textPath href="#ribbonPath"></textPath></text>
+          </svg>
+        </div>
+        <h2 class="reel-head"><span class="typed-row"><span class="typed">Wildly</span><span class="caret"></span></span><span class="deli">Delicious.</span></h2>
+        <div class="reel-track"></div>
+        <div class="reel-progress"><span>Scroll →</span><i><b></b></i><span class="reel-count">01 / 08</span></div>
+      </div>
+    </section>
+
+    <!-- ================= 6. OFFERS ================= -->
+    <section class="offers" id="offers" aria-label="Offers">
+      <div class="offer-card">
+        <div class="offer-slides"></div>
+        <button class="o-arrow o-prev" type="button" aria-label="Previous offer">‹</button>
+        <button class="o-arrow o-next" type="button" aria-label="Next offer">›</button>
+      </div>
+      <div class="o-dots"></div>
+    </section>
+
+    <!-- ================= 7. MENU BOOK ================= -->
+    <section class="menu-sec" id="menu">
+      <div class="book-pin">
+        <div class="bg-chars" aria-hidden="true">菜单</div>
+        <div class="book-head">
+          <p class="eyebrow center"><span class="dash"></span>The menu<span class="dash"></span></p>
+          <h2 class="big-title">Open the <em>book</em></h2>
+        </div>
+        <div class="book-stage"><div class="book"><div class="leaves"></div></div></div>
+        <div class="book-nav">
+          <button class="round red bn-prev" type="button" aria-label="Previous page">←</button>
+          <div class="chips"></div>
+          <button class="round red bn-next" type="button" aria-label="Next page">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. FIRE & STEAM ================= -->
+    <section class="fs" id="fire-steam">
+      <div class="marquee m-top" aria-hidden="true"><div class="mq-track"></div></div>
+      <div class="fs-frame">
+        <div class="fs-fire-wrap"><img class="fx-photo" data-photo="firePhoto" alt="" decoding="async"><span class="fx-glow" style="--gx:42%;--gy:38%"></span><canvas class="fx fs-fire" data-fx="fire" aria-hidden="true"></canvas></div>
+        <div class="fs-steam"><div class="fs-steam-in"><img class="fx-photo" data-photo="steamPhoto" alt="" decoding="async"><canvas class="fx" data-fx="steam" aria-hidden="true"></canvas></div></div>
+        <div class="fs-label fire-l"><small>02</small><b>Fire</b><span>Wok hei at 400°</span></div>
+        <div class="fs-label steam-l"><small>03</small><b>Steam</b><span>Bamboo, slow &amp; soft</span></div>
+        <div class="fs-center">
+          <h3>Two stations.<br><em>One kitchen.</em></h3>
+          <p>Watch both stations fire up from your table.</p>
+          <a class="btn-sun" href="#book">Book a reservation →</a>
+        </div>
+        <div class="fs-card">
+          <small>Tonight · from 6 PM</small>
+          <b>Pick your seat in 3D</b>
+          <button class="btn-white open-3d" type="button">Explore the venue →</button>
+        </div>
+        <div class="fs-handle" role="slider" aria-label="Fire and steam" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+          <span class="fs-line"></span><span class="knob">← →</span>
+        </div>
+      </div>
+      <div class="marquee m-bot outline" aria-hidden="true"><div class="mq-track"></div></div>
+    </section>
+
+    <!-- ================= 9. EVERY NIGHT HAS A MOOD ================= -->
+    <section class="nights" id="nights">
+      <div class="n-head">
+        <p class="eyebrow sun">At the bar this week</p>
+        <h2>Every night has a mood.</h2>
+      </div>
+      <div class="n-strip"><div class="n-track"></div></div>
+    </section>
+
+    <!-- ================= 10. BOOKING ================= -->
+    <section class="book-sec" id="book">
+      <div class="bk-card">
+        <div class="bk-visual">
+          <div class="bk-photos"></div>
+          <div class="bk-visual-copy">
+            <p class="eyebrow sun">Reservations</p>
+            <h2>Book a<br>table.</h2>
+            <p class="bk-open"></p>
+          </div>
+          <div class="bk-ticket" aria-live="polite">
+            <p class="bt-head"><span data-brand="name"></span> · Table request</p>
+            <dl>
+              <div><dt>Date</dt><dd data-t="date">—</dd></div>
+              <div><dt>Time</dt><dd data-t="time">—</dd></div>
+              <div><dt>Guests</dt><dd data-t="guests">2</dd></div>
+              <div><dt>Seat</dt><dd data-t="zone">—</dd></div>
+            </dl>
+            <p class="bt-pre" hidden></p>
+            <span class="stamp">Requested</span>
+          </div>
+        </div>
+        <form class="bk-form" novalidate>
+          <fieldset><legend>Date</legend><div class="chip-row dates"></div></fieldset>
+          <fieldset><legend>Time</legend><div class="chip-row times"></div></fieldset>
+          <fieldset><legend>Seat</legend><div class="zones"></div></fieldset>
+          <div class="bk-row">
+            <fieldset class="guests"><legend>Guests</legend>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer guests">−</button><output>2</output><button type="button" data-step="1" aria-label="More guests">+</button></div>
+            </fieldset>
+            <label class="field"><span>Name</span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+            <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 ..." required></label>
+          </div>
+          <p class="bk-pre" hidden></p>
+          <p class="bk-error" role="alert"></p>
+          <div class="bk-actions">
+            <button class="btn-sun btn-arrow" type="submit">Request my table <i>→</i></button>
+            <button class="btn-outline dark open-3d" type="button">Book in 3D view</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="f-grid">
+      <div><span class="logo big" data-logo></span><p class="f-tag" data-brand="tagline"></p></div>
+      <div><h4>Find us</h4><p data-brand="address"></p><p><a data-brand-href="tel" data-brand="phone"></a></p><p><a data-brand-href="mailto" data-brand="email"></a></p></div>
+      <div><h4>Hours</h4><ul class="f-hours"></ul></div>
+      <div><h4>Explore</h4><p><a href="#menu">Menu book</a></p><p><a href="#cocktails">Cocktails</a></p><p><a href="#nights">Bar nights</a></p><p><a href="#book">Reservations</a></p></div>
+    </div>
+    <p class="f-big" aria-hidden="true" data-brand="name"></p>
+    <p class="f-small">© <span class="yr"></span> <span data-brand="name"></span>. Prices in INR, taxes extra.</p>
+  </footer>
+
+  <!-- ticker -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"></div></div>
+
+  <!-- dish viewer -->
+  <div class="dish-view" hidden>
+    <div class="dv-backdrop" data-close></div>
+    <div class="dv-body" role="dialog" aria-modal="true" aria-labelledby="dvName">
+      <button class="dv-close" type="button" data-close aria-label="Close">×</button>
+      <div class="dv-plate"><div class="dv-props"></div><img alt=""></div>
+      <div class="dv-copy">
+        <p class="eyebrow"><span class="dv-cat"></span></p>
+        <h3 id="dvName"></h3>
+        <p class="dv-cn"></p>
+        <p class="dv-desc"></p>
+        <div class="dv-row"><b class="dv-price"></b><button class="btn-sun dv-add" type="button">Add to my table +</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D venue -->
+  <div class="venue" hidden>
+    <div class="dv-backdrop" data-close></div>
+    <div class="venue-body" role="dialog" aria-modal="true" aria-label="Pick your seat">
+      <button class="dv-close" type="button" data-close aria-label="Close">×</button>
+      <div class="venue-head">
+        <div><p class="eyebrow">Pick your seat · 3D</p><h3>Choose your table</h3></div>
+        <p class="venue-legend"><span class="lg free"></span>Free <span class="lg booked"></span>Booked <span class="lg sel"></span>Your pick</p>
+      </div>
+      <div class="venue-stage">
+        <div class="v3d"></div>
+        <div class="venue-floor"></div>
+        <p class="v3d-loading"><span></span>Setting the tables…</p>
+        <div class="v3d-tip" hidden></div>
+        <p class="venue-note">The sea is at the top of the plan. Drag to tilt.</p>
+      </div>
+      <div class="venue-zones"></div>
+      <div class="venue-bar">
+        <p class="venue-pick">Tap a free table · drag to look around · scroll or pinch to zoom</p>
+        <button class="btn-sun btn-arrow venue-confirm" type="button" disabled>Choose this table <i>→</i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/venue3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
